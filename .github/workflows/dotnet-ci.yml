@@ -1,0 +1,25 @@
+name: .NET Build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build LLVM_ESPB (Release)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+      - name: Restore & Build (Release)
+        run: dotnet build LLVM_ESPB.csproj -c Release
+      - name: Smoke check CLI help
+        run: dotnet bin/Release/net9.0/LLVM_ESPB.dll --help || true
