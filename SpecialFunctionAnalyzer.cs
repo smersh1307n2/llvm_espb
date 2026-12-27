@@ -1,3 +1,7 @@
+// Copyright (c) 2025-2026 Smersh
+// SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-llvm_espb-Commercial
+// See LICENSE and COMMERCIAL-LICENSE.md for licensing terms.
+
 using System;
 using LLVMSharp.Interop;
 
